@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Historia: De Osbaldo para Mari - 1 Mes Juntos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --cream-bg: #fcf6ee;
+      --paper-card: #fffaf3;
+      --crimson: #b83b5e;
+      --crimson-soft: #e06c88;
+      --rose-pastel: #f7cad0;
+      --gold: #c9a24b;
+      --ink: #462f34;
+      --ink-soft: #6e5258;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(rgba(184, 59, 94, 0.08) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(201, 162, 75, 0.08) 1.2px, transparent 1.2px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-love { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+
+    /* Fairy Lights String */
+    .fairy-lights {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 12px;
+      margin-bottom: -8px;
+      position: relative;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .fairy-lights::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 0;
+      right: 0;
+      height: 12px;
+      border-bottom: 2px solid #9c7e6a;
+      border-radius: 50%;
+      opacity: 0.65;
+    }
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 60% 60%;
+      margin-top: 8px;
+      background: #ffe9a8;
+      box-shadow: 0 0 10px 3px rgba(255, 224, 130, 0.85);
+      animation: twinkle 2.4s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(even) {
+      background: #ffd1dc;
+      box-shadow: 0 0 10px 3px rgba(255, 179, 198, 0.85);
+      animation-delay: 0.9s;
+    }
+    .bulb:nth-child(3n) {
+      animation-delay: 1.5s;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.55; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.08); }
+    }
+
+    .paper-sheet {
+      background: linear-gradient(180deg, #fffdf9 0%, #fff6ec 100%);
+      border: 1.5px solid rgba(201, 162, 75, 0.35);
+      box-shadow:
+        0 18px 40px rgba(70, 47, 52, 0.12),
+        0 2px 6px rgba(70, 47, 52, 0.06),
+        inset 0 0 0 6px rgba(255, 255, 255, 0.65);
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 12px 12px 24px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(70, 47, 52, 0.1);
+      box-shadow: 0 12px 26px rgba(70, 47, 52, 0.14);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .polaroid:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+      box-shadow: 0 18px 34px rgba(184, 59, 94, 0.2);
+    }
+
+    .washi-tape {
+      position: absolute;
+      width: 96px;
+      height: 24px;
+      background: rgba(247, 202, 208, 0.72);
+      border-left: 2px dashed rgba(255, 255, 255, 0.7);
+      border-right: 2px dashed rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 6px rgba(70, 47, 52, 0.1);
+      z-index: 5;
+      pointer-events: none;
+    }
+    .washi-gold { background: rgba(229, 199, 126, 0.58); }
+
+    .btn-love {
+      background: linear-gradient(135deg, #c84b6d 0%, #a83254 100%);
+      color: #fffaf5;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 8px 20px rgba(168, 50, 84, 0.32);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .btn-love:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(168, 50, 84, 0.38);
+    }
+    .btn-love:active { transform: translateY(1px); }
+
+    .btn-soft {
+      background: #fffaf3;
+      color: var(--crimson);
+      border: 1.5px solid rgba(184, 59, 94, 0.35);
+      box-shadow: 0 4px 12px rgba(70, 47, 52, 0.08);
+      transition: all 0.18s ease;
+    }
+    .btn-soft:hover {
+      background: #fdeef1;
+      border-color: var(--crimson);
+      transform: translateY(-1px);
+    }
+
+    .fade-in-scene { animation: fadeInScene 0.5s ease both; }
+    @keyframes fadeInScene {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .pulse-heart { animation: pulseHeart 1.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="selection:bg-rose-200 selection:text-rose-950">
+  <!-- Floating Hearts & Confetti Canvas -->
+  <canvas id="fx-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Main Container -->
+  <div class="max-w-4xl mx-auto px-3 sm:px-6 py-4 sm:py-7 relative z-10">
+    <!-- Fairy Lights Decoration -->
+    <div class="fairy-lights" aria-hidden="true">
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
+      <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
+    </div>
+
+    <!-- Top Scrapbook Bar -->
+    <header class="paper-sheet rounded-2xl px-4 py-3 sm:px-6 sm:py-3.5 mb-5 flex flex-wrap items-center justify-between gap-3 relative">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl pulse-heart" aria-hidden="true">💌</span>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] font-bold text-[#a83254]">Álbum de Nuestro Primer Mes</p>
+          <h1 class="font-serif-love text-xl sm:text-2xl font-bold leading-none text-[#462f34]">De Osbaldo para Mari</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-music" type="button" class="btn-soft px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer" title="Música suave">
+          <span id="music-icon">🎵</span>
+          <span id="music-label" class="hidden sm:inline">Música: Off</span>
+        </button>
+        <button id="btn-hearts-burst" type="button" class="btn-soft px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+          <span>💖</span>
+          <span>Me encantas</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chapter Dots Navigation -->
+    <nav aria-label="Capítulos de la historia" class="mb-5 flex flex-wrap items-center justify-center gap-2">
+      <button data-nav="0" class="nav-pill px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">1. Portada</button>
+      <button data-nav="1" class="nav-pill px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">2. Primera cita</button>
+      <button data-nav="2" class="nav-pill px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">3. Manos juntas</button>
+      <button data-nav="3" class="nav-pill px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">4. Nuestras fotos</button>
+      <button data-nav="4" class="nav-pill px-3 py-1.5 rounded-full text-xs font-bold transition cursor-pointer">5. Carta final</button>
+    </nav>
+
+    <!-- ======================== CHAPTER 1: PORTADA ======================== -->
+    <section id="scene-0" class="scene paper-sheet rounded-3xl p-6 sm:p-10 relative overflow-hidden fade-in-scene">
+      <div class="washi-tape -top-2.5 left-10 -rotate-6"></div>
+      <div class="washi-tape washi-gold -top-2.5 right-10 rotate-6"></div>
+
+      <div class="text-center max-w-2xl mx-auto space-y-5 relative z-10">
+        <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-rose-100/90 border border-rose-300/70 text-[#a83254] text-xs font-bold uppercase tracking-widest">
+          <span>✨</span> Nuestra Historia • 1 Mes Juntos
+        </div>
+
+        <h2 class="font-serif-love text-4xl sm:text-6xl font-bold text-[#462f34] leading-tight">
+          De Osbaldo para Mari
+          <span class="block text-2xl sm:text-4xl font-semibold italic text-[#b83b5e] mt-1">Feliz Primer Mes</span>
+        </h2>
+
+        <p class="font-hand text-2xl sm:text-3xl text-[#6e5258]">
+          "30 días que se volvieron mis recuerdos más bonitos..."
+        </p>
+
+        <!-- Cover Collage Image Frame (replaces Bakugo SVG sticker) -->
+        <div class="max-w-sm sm:max-w-md mx-auto polaroid -rotate-1 my-5 relative">
+          <div class="washi-tape -top-3 left-6 -rotate-6 w-20 h-5"></div>
+          <div class="washi-tape washi-gold -top-3 right-6 rotate-6 w-20 h-5"></div>
+
+          <div class="rounded-lg bg-gradient-to-br from-rose-50 via-amber-50 to-rose-100 p-2 border border-amber-200/70 overflow-hidden relative">
+            <img
+              id="cover-photo-img"
+              src="b28bc5de.jpeg"
+              alt="Collage de portada: De Osbaldo para Mari - 1 Mes Juntos"
+              class="w-full h-auto rounded-md object-cover shadow-sm transition-opacity duration-300"
+              onerror="handleCoverImgError()"
+            />
+            <div id="cover-photo-fallback" class="hidden rounded-md border-2 border-dashed border-[#c9a24b]/60 bg-[#fffdf9] p-8 text-center">
+              <div class="text-4xl mb-2">🖼️💕</div>
+              <p class="font-serif-love text-xl font-bold text-[#462f34]">Tu collage de portada</p>
+              <p class="font-hand text-lg text-[#6e5258] mt-1">
+                Asegúrate de tener <strong>b28bc5de.jpeg</strong> en la misma carpeta o súbela con el botón de abajo.
+              </p>
+            </div>
+          </div>
+
+          <p class="font-hand text-xl text-[#b83b5e] mt-2.5 text-center">¡Feliz primer mes, Mari! ♥</p>
+
+          <div class="mt-2 flex items-center justify-center gap-2">
+            <input id="cover-photo-input" type="file" accept="image/*" class="hidden" />
+            <label for="cover-photo-input" class="btn-soft px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer inline-flex items-center gap-1.5">
+              <span>📷</span>
+              <span>Cambiar/Cargar portada</span>
+            </label>
+            <button id="btn-reset-cover" type="button" class="hidden btn-soft px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer" title="Restaurar b28bc5de.jpeg">
+              ↺ Restaurar
+            </button>
+          </div>
+        </div>
+
+        <p class="text-sm sm:text-base text-[#6e5258] max-w-lg mx-auto leading-relaxed">
+          Mari, hice este pequeño álbum interactivo especialmente para ti, con nuestros recuerdos favoritos, espacio para nuestras fotos y tus personajes favoritos celebrando nuestro primer mes.
+        </p>
+
+        <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="goToScene(1)" class="btn-love px-8 py-3.5 rounded-full text-base font-extrabold cursor-pointer flex items-center gap-2">
+            <span>Empezar nuestra historia</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 2: PRIMERA CITA ======================== -->
+    <section id="scene-1" class="scene hidden paper-sheet rounded-3xl p-6 sm:p-10 relative fade-in-scene">
+      <div class="washi-tape -top-2.5 left-12 rotate-3"></div>
+      <div class="washi-tape washi-gold -top-2.5 right-12 -rotate-3"></div>
+
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="px-3 py-1 rounded-full bg-rose-100 text-[#a83254] text-xs font-extrabold uppercase tracking-wider">Capítulo 2</span>
+        <span class="font-hand text-xl text-[#c9a24b]">El comienzo de todo</span>
+      </div>
+
+      <h2 class="font-serif-love text-3xl sm:text-4xl font-bold text-[#462f34] mb-4">
+        Nuestra primera cita
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7 space-y-4 text-[#5a3f45] leading-relaxed text-sm sm:text-base">
+          <p>
+            Si te soy sincero, <strong>Mari</strong>, ese día yo iba <span class="bg-rose-100/90 px-1.5 py-0.5 rounded font-semibold text-[#a83254]">súper nervioso</span>. Por dentro no sabía ni qué hacer ni qué decir, porque de verdad creía que sería imposible poder salir contigo.
+          </p>
+          <p>
+            Me sudaban las manos, repasaba mil veces en mi cabeza cómo saludarte y tenía miedo de decir alguna tontería... pero bastó verte sonreír para que todo valiera completamente la pena.
+          </p>
+          <p>
+            Ese día dejó de ser "solo una salida" y se convirtió en el inicio de algo increíble que hoy celebramos con un mes juntos.
+          </p>
+
+          <div class="pt-2">
+            <button type="button" id="btn-secret-ch1" class="btn-soft px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 cursor-pointer">
+              <span>✉️</span> Abrir nota secreta de Osbaldo
+            </button>
+            <div id="secret-ch1-box" class="hidden mt-3 p-4 rounded-2xl bg-[#fff4f6] border border-dashed border-[#d96c87] text-sm text-[#462f34]">
+              <p class="font-hand text-2xl text-[#b83b5e] leading-snug">
+                "Lo que no te dije ese día: por dentro estaba saltando de emoción y pensando que eras lo más bonito que me había pasado."
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chromia & Ironhide Sticker Card -->
+        <div class="md:col-span-5">
+          <div class="polaroid rotate-2">
+            <div class="rounded-lg bg-gradient-to-br from-sky-50 to-rose-100 p-3 border border-sky-200/70">
+              <svg viewBox="0 0 220 155" class="w-full h-auto" aria-label="Chromia e Ironhide sosteniendo un banderín de amor">
+                <!-- Chromia -->
+                <path d="M44 40 L68 24 L92 40 L84 88 L52 88 Z" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/>
+                <rect x="56" y="48" width="24" height="18" rx="4" fill="#e0f2fe"/>
+                <circle cx="63" cy="57" r="3" fill="#38bdf8"/>
+                <circle cx="73" cy="57" r="3" fill="#38bdf8"/>
+                <!-- Ironhide -->
+                <rect x="116" y="28" width="56" height="60" rx="8" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+                <rect x="128" y="40" width="32" height="24" rx="4" fill="#e2e8f0"/>
+                <circle cx="138" cy="52" r="3.5" fill="#38bdf8"/>
+                <circle cx="150" cy="52" r="3.5" fill="#38bdf8"/>
+                <!-- Love Banner -->
+                <path d="M22 100 Q110 124 198 100" fill="none" stroke="#c9a24b" stroke-width="2.5"/>
+                <rect x="44" y="102" width="132" height="36" rx="8" fill="#fffaf0" stroke="#b83b5e" stroke-width="2.2"/>
+                <text x="110" y="126" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="21" fill="#b83b5e">♥ Amor y Lealtad ♥</text>
+              </svg>
+            </div>
+            <p class="font-hand text-xl text-center text-[#462f34] mt-2">Chromia &amp; Ironhide celebran su primer mes</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-[#c9a24b]/30 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="goToScene(0)" class="btn-soft px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">← Anterior</button>
+        <button type="button" onclick="goToScene(2)" class="btn-love px-6 py-2.5 rounded-full text-sm font-extrabold cursor-pointer">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 3: MANOS JUNTAS ======================== -->
+    <section id="scene-2" class="scene hidden paper-sheet rounded-3xl p-6 sm:p-10 relative fade-in-scene">
+      <div class="washi-tape -top-2.5 left-12 -rotate-3"></div>
+      <div class="washi-tape washi-gold -top-2.5 right-12 rotate-3"></div>
+
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="px-3 py-1 rounded-full bg-rose-100 text-[#a83254] text-xs font-extrabold uppercase tracking-wider">Capítulo 3</span>
+        <span class="font-hand text-xl text-[#c9a24b]">Mi recuerdo favorito</span>
+      </div>
+
+      <h2 class="font-serif-love text-3xl sm:text-4xl font-bold text-[#462f34] mb-4">
+        Los cuadros de nuestras manos juntas
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-6 space-y-4 text-[#5a3f45] leading-relaxed text-sm sm:text-base">
+          <p>
+            Si me preguntas cuál es uno de mis recuerdos favoritos contigo, sin dudarlo pienso en cuando hicimos los <strong>cuadros de nuestras manos juntas</strong>.
+          </p>
+          <p>
+            Ver nuestras manos plasmadas en ese cuadro se sintió como congelar el tiempo en un pedacito de arte: la prueba más bonita de que caminamos juntos y de que no quiero soltar tu mano nunca.
+          </p>
+          <p class="text-xs sm:text-sm text-[#a83254] font-bold">
+            ✨ Toca dentro del cuadro de la derecha para estampar corazones sobre nuestras huellas.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" id="btn-join-hands" class="btn-love px-5 py-3 rounded-2xl text-sm font-extrabold cursor-pointer flex items-center gap-2">
+              <span>🤝</span> Unir nuestras manos
+            </button>
+            <button type="button" id="btn-clear-stamps" class="btn-soft px-4 py-3 rounded-2xl text-xs font-bold cursor-pointer">
+              Limpiar sellos
+            </button>
+          </div>
+          <p id="hands-feedback" class="font-hand text-xl text-[#b83b5e] h-7"></p>
+        </div>
+
+        <!-- Interactive Handprint & Heart-Stamping Frame -->
+        <div class="md:col-span-6">
+          <div class="polaroid -rotate-1 max-w-sm mx-auto">
+            <div id="stamp-canvas-wrap" class="rounded-lg bg-[#fdf8f1] border-4 border-[#c9a24b]/60 p-4 text-center relative overflow-hidden cursor-crosshair select-none">
+              <div class="flex items-center justify-center gap-1 relative z-10 pointer-events-none">
+                <svg id="hand-left" viewBox="0 0 100 120" class="w-24 h-28 transition-transform duration-700 ease-out -translate-x-2">
+                  <path d="M50 112 C28 112 20 94 20 74 L20 48 C20 42 28 42 28 48 L28 60 L30 28 C30 22 39 22 39 28 L39 54 L42 18 C42 12 52 12 52 18 L52 54 L56 24 C56 18 65 18 65 24 L65 62 L73 48 C77 42 85 47 81 54 L68 84 C65 100 60 112 50 112 Z" fill="#b83b5e" opacity="0.82"/>
+                </svg>
+                <svg id="hand-right" viewBox="0 0 100 120" class="w-24 h-28 transition-transform duration-700 ease-out translate-x-2 scale-x-[-1]">
+                  <path d="M50 112 C28 112 20 94 20 74 L20 48 C20 42 28 42 28 48 L28 60 L30 28 C30 22 39 22 39 28 L39 54 L42 18 C42 12 52 12 52 18 L52 54 L56 24 C56 18 65 18 65 24 L65 62 L73 48 C77 42 85 47 81 54 L68 84 C65 100 60 112 50 112 Z" fill="#e88d9c" opacity="0.88"/>
+                </svg>
+              </div>
+              <div id="hands-heart-badge" class="opacity-0 scale-50 transition-all duration-500 text-3xl -mt-12 relative z-20 pointer-events-none">💖</div>
+              <p class="font-hand text-xl text-[#462f34] mt-3 pointer-events-none">Osbaldo &amp; Mari • Para siempre</p>
+              <!-- Layer for stamped hearts -->
+              <div id="stamps-layer" class="absolute inset-0 pointer-events-none z-30"></div>
+            </div>
+            <p class="font-hand text-lg text-center text-[#6e5258] mt-2">Toca el cuadro para dejar un corazón ♥</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-5 border-t border-[#c9a24b]/30 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="goToScene(1)" class="btn-soft px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">← Anterior</button>
+        <button type="button" onclick="goToScene(3)" class="btn-love px-6 py-2.5 rounded-full text-sm font-extrabold cursor-pointer">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 4: GALERÍA DE FOTOS ======================== -->
+    <section id="scene-3" class="scene hidden paper-sheet rounded-3xl p-6 sm:p-10 relative fade-in-scene">
+      <div class="washi-tape -top-2.5 left-12 rotate-2"></div>
+      <div class="washi-tape washi-gold -top-2.5 right-12 -rotate-2"></div>
+
+      <div class="text-center max-w-xl mx-auto mb-6">
+        <span class="px-3 py-1 rounded-full bg-rose-100 text-[#a83254] text-xs font-extrabold uppercase tracking-wider">Capítulo 4</span>
+        <h2 class="font-serif-love text-3xl sm:text-4xl font-bold text-[#462f34] mt-2">
+          Galería de Nuestros Recuerdos
+        </h2>
+        <p class="text-sm text-[#6e5258] mt-1">
+          Agrega sus fotos favoritas para armar su álbum en Polaroids (se guardan automáticamente en este navegador).
+        </p>
+      </div>
+
+      <!-- Photo Uploader Controls -->
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+        <input id="photo-input" type="file" accept="image/*" multiple class="hidden" />
+        <label for="photo-input" class="btn-love px-6 py-3 rounded-full text-sm font-extrabold cursor-pointer inline-flex items-center gap-2">
+          <span>📸</span>
+          <span>Agregar fotos al álbum</span>
+        </label>
+        <button type="button" id="btn-clear-photos" class="hidden btn-soft px-4 py-3 rounded-full text-xs font-bold cursor-pointer">
+          🗑️ Borrar todas
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div id="gallery-empty" class="rounded-2xl border-2 border-dashed border-[#c9a24b]/50 bg-[#fffdf9] p-8 sm:p-12 text-center">
+        <div class="text-5xl mb-3">📷💕</div>
+        <h3 class="font-serif-love text-2xl font-bold text-[#462f34]">Este álbum está esperando sus fotos</h3>
+        <p class="font-hand text-xl text-[#6e5258] mt-1 max-w-md mx-auto">
+          Toca "Agregar fotos al álbum" para subir sus recuerdos juntos y escribirles una frase bonita debajo de cada Polaroid.
+        </p>
+      </div>
+
+      <!-- Polaroid Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"></div>
+
+      <div class="mt-8 pt-5 border-t border-[#c9a24b]/30 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="goToScene(2)" class="btn-soft px-5 py-2.5 rounded-full text-sm font-bold cursor-pointer">← Anterior</button>
+        <button type="button" onclick="goToScene(4)" class="btn-love px-6 py-2.5 rounded-full text-sm font-extrabold cursor-pointer">Leer carta final 💌</button>
+      </div>
+    </section>
+
+    <!-- ======================== CHAPTER 5: CARTA FINAL ======================== -->
+    <section id="scene-4" class="scene hidden paper-sheet rounded-3xl p-6 sm:p-10 relative fade-in-scene">
+      <div class="washi-tape -top-2.5 left-1/2 -translate-x-1/2 w-32"></div>
+
+      <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-6">
+          <span class="px-3.5 py-1 rounded-full bg-rose-100 text-[#a83254] text-xs font-extrabold uppercase tracking-widest">
+            Capítulo 5 • Carta Final
+          </span>
+          <h2 class="font-serif-love text-3xl sm:text-5xl font-bold text-[#462f34] mt-2">
+            De Osbaldo para Mari
+          </h2>
+          <p class="font-hand text-2xl text-[#b83b5e]">Gracias por este primer mes tan hermoso</p>
+        </div>
+
+        <article class="rounded-2xl bg-[#fffdf9] border border-[#c9a24b]/35 p-5 sm:p-8 space-y-4 font-serif-love text-lg sm:text-xl text-[#462f34] leading-relaxed shadow-inner">
+          <p>Hola, mi vida:</p>
+          <p>
+            Todavía me cuesta creer que ya pasó un mes desde que empezamos esta historia. Si regreso el tiempo a nuestra primera cita, cuando iba todo nervioso pensando que era imposible salir contigo, solo me dan ganas de sonreír y agradecerle a la vida por habernos cruzado.
+          </p>
+          <p>
+            Son tantas cosas las que siento por ti que a veces no me caben en el pecho. Amo tu forma de ser, cómo me haces reír y cada recuerdo que hemos construido, especialmente ese cuadro de nuestras manos juntas que guardo como un tesoro.
+          </p>
+          <p>
+            Quiero seguir sumando capítulos contigo, llenando nuestra galería de momentos bonitos y cuidándote siempre con la lealtad de Chromia e Ironhide y la calma bonita de Garcello y Annie.
+          </p>
+          <p class="font-hand text-3xl text-[#b83b5e] text-right pt-2">
+            Con todo mi amor, de Osbaldo para Mari ♥
+          </p>
+        </article>
+
+        <!-- Garcello & Annie Cafe Sticker + Interactive Secret Notes -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+          <div class="sm:col-span-5">
+            <div class="polaroid -rotate-2 max-w-[230px] mx-auto">
+              <div class="rounded-lg bg-gradient-to-br from-emerald-50 to-amber-50 p-2 border border-emerald-200/70">
+                <svg viewBox="0 0 180 135" class="w-full h-auto" aria-label="Garcello y Annie en una cafetería">
+                  <path d="M58 24 Q72 16 66 6" fill="none" stroke="#34d399" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+                  <path d="M36 48 Q64 20 92 48 L92 84 L36 84 Z" fill="#334155"/>
+                  <circle cx="64" cy="58" r="20" fill="#cbd5e1"/>
+                  <path d="M40 38 L88 38 L82 28 L46 28 Z" fill="#8b5a2b"/>
+                  <path d="M54 57 Q59 54 63 57" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M67 57 Q72 54 76 57" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M98 52 Q122 28 146 52 L148 86 L96 86 Z" fill="#1e293b"/>
+                  <circle cx="122" cy="62" r="18" fill="#fde2c8"/>
+                  <circle cx="115" cy="61" r="2.5" fill="#1e1b4b"/>
+                  <circle cx="129" cy="61" r="2.5" fill="#1e1b4b"/>
+                  <path d="M116 70 Q122 75 128 70" fill="none" stroke="#b83b5e" stroke-width="2" stroke-linecap="round"/>
+                  <!-- Cafe table -->
+                  <rect x="28" y="88" width="124" height="10" rx="5" fill="#a47148"/>
+                  <text x="60" y="86" font-size="14">☕</text>
+                  <text x="108" y="86" font-size="14">🧁</text>
+                  <text x="90" y="122" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="16" fill="#462f34">Garcello &amp; Annie ♥</text>
+                </svg>
+              </div>
+              <p class="font-hand text-lg text-center text-[#065f46] mt-1">Café y calma bonita</p>
+            </div>
+          </div>
+
+          <div class="sm:col-span-7 space-y-2.5">
+            <p class="text-xs font-extrabold uppercase tracking-widest text-[#a83254]">Notas secretas para ti:</p>
+            <button type="button" data-note="Me encanta cómo haces que cualquier día normal se sienta especial solo con hablar contigo." class="secret-note-btn btn-soft w-full px-4 py-2.5 rounded-xl text-left text-sm font-bold cursor-pointer">
+              💌 Nota 1: Lo que más me gusta de ti
+            </button>
+            <button type="button" data-note="Todavía me rio pensando en lo nervioso que iba en nuestra primera cita... ¡valió la pena cada segundo!" class="secret-note-btn btn-soft w-full px-4 py-2.5 rounded-xl text-left text-sm font-bold cursor-pointer">
+              💌 Nota 2: Nuestro primer día
+            </button>
+            <button type="button" data-note="Gracias por este primer mes, Mari. Vamos por muchos más recuerdos y fotos juntos." class="secret-note-btn btn-soft w-full px-4 py-2.5 rounded-xl text-left text-sm font-bold cursor-pointer">
+              💌 Nota 3: Mi promesa para ti
+            </button>
+            <div id="final-secret-box" class="hidden p-3.5 rounded-xl bg-[#fff4f6] border border-dashed border-[#c9a24b] font-hand text-2xl text-[#b83b5e] leading-snug"></div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button type="button" id="btn-celebrate" class="btn-love px-8 py-4 rounded-full text-base sm:text-lg font-extrabold cursor-pointer flex items-center gap-2">
+            <span>🎉</span>
+            <span>¡Feliz 1 Mes, Mari!</span>
+            <span>💖</span>
+          </button>
+          <button type="button" onclick="goToScene(0)" class="btn-soft px-5 py-3 rounded-full text-sm font-bold cursor-pointer">
+            Volver al inicio
+          </button>
+        </div>
+
+        <p id="celebrate-msg" class="text-center font-hand text-2xl text-[#b83b5e] mt-3 h-8"></p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 2.5. COVER COLLAGE IMAGE (b28bc5de.jpeg + Upload & localStorage)
+    // =========================================================================
+    const COVER_STORAGE_KEY = 'osbaldo_mari_cover_photo_v1';
+    const DEFAULT_COVER_SRC = 'b28bc5de.jpeg';
+    const coverImg = document.getElementById('cover-photo-img');
+    const coverFallback = document.getElementById('cover-photo-fallback');
+    const coverInput = document.getElementById('cover-photo-input');
+    const btnResetCover = document.getElementById('btn-reset-cover');
+
+    function handleCoverImgError() {
+      if (coverImg && coverFallback) {
+        coverImg.classList.add('hidden');
+        coverFallback.classList.remove('hidden');
+      }
+    }
+
+    function applyCoverImage(src, isCustom = false) {
+      if (!coverImg || !coverFallback) return;
+      coverFallback.classList.add('hidden');
+      coverImg.classList.remove('hidden');
+      coverImg.src = src;
+      if (btnResetCover) {
+        btnResetCover.classList.toggle('hidden', !isCustom);
+      }
+    }
+
+    try {
+      const savedCover = localStorage.getItem(COVER_STORAGE_KEY);
+      if (savedCover) {
+        applyCoverImage(savedCover, true);
+      }
+    } catch (_) {
+      // Ignore storage access errors
+    }
+
+    if (coverInput) {
+      coverInput.addEventListener('change', (e) => {
+        const file = (e.target.files || [])[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          applyCoverImage(dataUrl, true);
+          try {
+            localStorage.setItem(COVER_STORAGE_KEY, dataUrl);
+          } catch (err) {
+            console.warn('No se pudo guardar la portada en localStorage:', err);
+          }
+          heartRain(14);
+          SoftMusic.chime();
+        };
+        reader.readAsDataURL(file);
+        coverInput.value = '';
+      });
+    }
+
+    if (btnResetCover) {
+      btnResetCover.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(COVER_STORAGE_KEY);
+        } catch (_) {}
+        applyCoverImage(DEFAULT_COVER_SRC, false);
+      });
+    }
+
+    // =========================================================================
+    // 3. SCENE NAVIGATION
+    // =========================================================================
+    const scenes = [0, 1, 2, 3, 4].map((i) => document.getElementById(`scene-${i}`));
+    const navPills = document.querySelectorAll('.nav-pill');
+
+    function goToScene(index) {
+      scenes.forEach((sc, idx) => {
+        if (idx === index) {
+          sc.classList.remove('hidden');
+          sc.classList.remove('fade-in-scene');
+          void sc.offsetWidth;
+          sc.classList.add('fade-in-scene');
+        } else {
+          sc.classList.add('hidden');
+        }
+      });
+      navPills.forEach((pill) => {
+        const active = Number(pill.dataset.nav) === index;
+        pill.className = active
+          ? 'nav-pill px-3.5 py-1.5 rounded-full text-xs font-extrabold transition cursor-pointer bg-[#b83b5e] text-white shadow'
+          : 'nav-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer bg-white/75 text-[#6e5258] border border-[#c9a24b]/30 hover:bg-rose-50';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      SoftMusic.chime();
+    }
+
+    navPills.forEach((pill) => pill.addEventListener('click', () => goToScene(Number(pill.dataset.nav))));
+    document.getElementById('btn-hearts-burst').addEventListener('click', () => {
+      heartRain(26);
+      SoftMusic.chime();
+    });
+
+    // =========================================================================
+    // 4. CHAPTER 2 & 3 INTERACTIONS (Secret Note, Hands & Heart Stamping)
+    // =========================================================================
+    document.getElementById('btn-secret-ch1').addEventListener('click', () => {
+      const box = document.getElementById('secret-ch1-box');
+      if (!box.classList.toggle('hidden')) {
+        heartRain(14);
+        SoftMusic.chime();
+      }
+    });
+
+    let handsJoined = false;
+    document.getElementById('btn-join-hands').addEventListener('click', () => {
+      handsJoined = !handsJoined;
+      const left = document.getElementById('hand-left');
+      const right = document.getElementById('hand-right');
+      const badge = document.getElementById('hands-heart-badge');
+      const feedback = document.getElementById('hands-feedback');
+      if (handsJoined) {
+        left.style.transform = 'translateX(14px)';
+        right.style.transform = 'translateX(-14px) scaleX(-1)';
+        badge.classList.remove('opacity-0', 'scale-50');
+        badge.classList.add('opacity-100', 'scale-100');
+        feedback.textContent = '¡Huellas unidas para siempre! 💖';
+        heartRain(20);
+        SoftMusic.chime();
+      } else {
+        left.style.transform = 'translateX(-8px)';
+        right.style.transform = 'translateX(8px) scaleX(-1)';
+        badge.classList.add('opacity-0', 'scale-50');
+        badge.classList.remove('opacity-100', 'scale-100');
+        feedback.textContent = '';
+      }
+    });
+
+    const stampWrap = document.getElementById('stamp-canvas-wrap');
+    const stampsLayer = document.getElementById('stamps-layer');
+    const stampEmojis = ['💖', '💗', '💕', '❤️', '✨'];
+
+    stampWrap.addEventListener('click', (e) => {
+      const rect = stampWrap.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const span = document.createElement('span');
+      span.textContent = stampEmojis[Math.floor(Math.random() * stampEmojis.length)];
+      span.style.position = 'absolute';
+      span.style.left = `${x}px`;
+      span.style.top = `${y}px`;
+      span.style.transform = `translate(-50%, -50%) rotate(${(Math.random() - 0.5) * 35}deg)`;
+      span.style.fontSize = `${20 + Math.floor(Math.random() * 14)}px`;
+      span.style.pointerEvents = 'none';
+      stampsLayer.appendChild(span);
+      SoftMusic.chime();
+    });
+
+    document.getElementById('btn-clear-stamps').addEventListener('click', () => {
+      stampsLayer.innerHTML = '';
+    });
+
+    // =========================================================================
+    // 5. CHAPTER 4: POLAROID PHOTO GALLERY (FileReader + localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'osbaldo_mari_album_photos_v1';
+    const photoInput = document.getElementById('photo-input');
+    const galleryGrid = document.getElementById('gallery-grid');
+    const galleryEmpty = document.getElementById('gallery-empty');
+    const btnClearPhotos = document.getElementById('btn-clear-photos');
+
+    let photos = [];
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) photos = JSON.parse(saved);
+    } catch (_) {
+      photos = [];
+    }
+
+    function savePhotos() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
+      } catch (err) {
+        console.warn('No se pudo guardar en localStorage (límite de espacio):', err);
+      }
+    }
+
+    function renderGallery() {
+      galleryGrid.innerHTML = '';
+      if (photos.length === 0) {
+        galleryEmpty.classList.remove('hidden');
+        btnClearPhotos.classList.add('hidden');
+        return;
+      }
+      galleryEmpty.classList.add('hidden');
+      btnClearPhotos.classList.remove('hidden');
+
+      photos.forEach((photo, idx) => {
+        const tilt = (idx % 2 === 0 ? -1 : 1) * (1.2 + (idx % 3) * 0.8);
+        const card = document.createElement('div');
+        card.className = 'polaroid relative group';
+        card.style.transform = `rotate(${tilt}deg)`;
+
+        card.innerHTML = `
+          <div class="washi-tape -top-2.5 left-1/2 -translate-x-1/2 w-20 h-5 ${idx % 2 === 0 ? '' : 'washi-gold'}"></div>
+          <button type="button" data-del="${idx}" title="Eliminar foto" class="absolute top-1.5 right-1.5 z-10 w-7 h-7 rounded-full bg-white/90 text-[#b83b5e] border border-rose-200 shadow text-xs font-bold hover:bg-rose-100 cursor-pointer">✕</button>
+          <div class="aspect-square w-full overflow-hidden rounded bg-rose-50 border border-rose-100">
+            <img src="${photo.src}" alt="Recuerdo de Osbaldo y Mari" class="w-full h-full object-cover" />
+          </div>
+          <input
+            type="text"
+            data-cap="${idx}"
+            value="${(photo.caption || '').replace(/"/g, '&quot;')}"
+            placeholder="Escribe un recuerdo aquí..."
+            class="mt-2.5 w-full bg-transparent text-center font-hand text-xl text-[#462f34] placeholder:text-[#b0949a] focus:outline-none focus:border-b focus:border-[#c9a24b]"
+          />
+        `;
+        galleryGrid.appendChild(card);
+      });
+
+      galleryGrid.querySelectorAll('[data-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.del);
+          photos.splice(i, 1);
+          savePhotos();
+          renderGallery();
+        });
+      });
+
+      galleryGrid.querySelectorAll('[data-cap]').forEach((input) => {
+        input.addEventListener('input', () => {
+          const i = Number(input.dataset.cap);
+          photos[i].caption = input.value;
+          savePhotos();
+        });
+      });
+    }
+
+    photoInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          photos.push({ src: ev.target.result, caption: 'Nuestro momento ♥' });
+          savePhotos();
+          renderGallery();
+        };
+        reader.readAsDataURL(file);
+      });
+      photoInput.value = '';
+      heartRain(14);
+      SoftMusic.chime();
+    });
+
+    btnClearPhotos.addEventListener('click', () => {
+      photos = [];
+      savePhotos();
+      renderGallery();
+    });
+
+    renderGallery();
+
+    // =========================================================================
+    // 6. CHAPTER 5: SECRET NOTES & CELEBRATION
+    // =========================================================================
+    document.querySelectorAll('.secret-note-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const box = document.getElementById('final-secret-box');
+        box.textContent = `"${btn.dataset.note}"`;
+        box.classList.remove('hidden');
+        heartRain(10);
+        SoftMusic.chime();
+      });
+    });
+
+    document.getElementById('btn-celebrate').addEventListener('click', () => {
+      spawnConfettiBurst(130);
+      heartRain(32);
+      document.getElementById('celebrate-msg').textContent = '¡Feliz primer mes, Mari! Con todo mi amor, Osbaldo. ♥';
+      SoftMusic.chime();
+    });
+
+    // Init
+    goToScene(0);
+  </script>
+</body>
+</html>
